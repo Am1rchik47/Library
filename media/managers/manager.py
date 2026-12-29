@@ -55,18 +55,19 @@ class Manager:
 
     @classmethod
     def search(cls, query):
-        """Поиск по всем полям из search_fields."""
         query = str(query).strip().lower()
         if not query:
             return []
-        return [
-            obj
-            for obj in cls.get_all()
-            if any(
-                query in str(getattr(obj, field, "")).lower()
-                for field in cls.search_fields
-            )
-        ]
+
+        results = []
+        for obj in cls.get_all():
+            for field in cls.search_fields:
+                value = str(getattr(obj, field, "")).lower()
+                if query in value:
+                    results.append(obj)
+                    break  # Нашли совпадение - уходим
+
+        return results
 
     @staticmethod
     def print_objects(objects, empty_message="Ничего не найдено"):

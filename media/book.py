@@ -5,8 +5,8 @@ class Book(LibraryObj):
     """Создание списка книг"""
     __books_list = []
 
-    # Инициализация
     def __init__(self, name, about, janre, year, pages, author):
+        """Инициализация"""
         super().__init__(name, about, janre, year)
         self.pages = pages
         self.author = author
@@ -17,13 +17,13 @@ class Book(LibraryObj):
         """Получение списка книг"""
         return cls.__books_list
 
-    # Превращения списка книг в словарь
     @classmethod
     def to_dict_books_list(cls):
+        """Превращения списка книг в словарь"""
         return {obj.id: obj.to_dict() for obj in cls.__books_list}
 
-    # Перепись print
     def __str__(self):
+        """Перепись print"""
         return (
             f"[id={self.id}] {self.name} — {self.author}, {self.year} г., "
             f"жанр: {self.janre}, {self.pages} стр.\n"

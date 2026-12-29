@@ -9,6 +9,7 @@ from .exceptions import (
 from .film import Film
 from .library_obj import LibraryObj
 
+"""Отдает все собранное в main"""
 __all__ = [
     "Book",
     "Film",

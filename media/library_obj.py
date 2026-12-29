@@ -7,7 +7,7 @@ class LibraryObj:
     MAX_YEAR = date.today().year
     __last_id = 0
 
-    # Инициализация всех доч. классов
+    """Инициализация всех доч. классов"""
     def __init__(self, name, about, janre, year):
         self.name = name
         self.about = about
@@ -15,23 +15,23 @@ class LibraryObj:
         self.year = self._check_year(year)
         self.__id = self.__next_id()
 
-    # Следующий id для всех доч. классов
+    """Следующий id для всех доч. классов"""
     @classmethod
     def __next_id(cls):
         cls.__last_id += 1
         return str(cls.__last_id)
 
-    # Текущий id для всех доч. классов
+    """Текущий id для всех доч. классов"""
     @property
     def id(self):
         return self.__id
 
-    # Последний id для всех доч. классов
+    """Последний id для всех доч. классов"""
     @classmethod
     def last_id(cls):
         return str(cls.__last_id)
 
-    # Проверка года для доч. классов
+    """Проверка года для доч. классов"""
     @classmethod
     def _check_year(cls, year):
         if type(year) is not int:
@@ -42,7 +42,7 @@ class LibraryObj:
 
         return year
 
-    # Превращение в словарь
+    """Превращение в словарь"""
     def to_dict(self):
         return {
             key: value

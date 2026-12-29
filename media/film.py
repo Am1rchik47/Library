@@ -2,27 +2,29 @@ from .library_obj import LibraryObj
 
 
 class Film(LibraryObj):
-    # Создание списка фильмов
-    __films_list = []
+    """Фильм- обьект класса LibraryObj"""
 
-    # Инициализация
+    __films_list = []  # Создание списка фильмов
+    
     def __init__(self, name, about, janre, year, producer):
+        """Инициализация"""
         super().__init__(name, about, janre, year)
         self.producer = producer
         self.__films_list.append(self)
 
-    # Получение списка фильмов
     @classmethod
     def get_films_list(cls):
+        """Получение списка фильмов"""
         return cls.__films_list
 
-    # Превращение списка фильмов в словарь
+   
     @classmethod
     def to_dict_films_list(cls):
+        """Превращение списка фильмов в словарь"""
         return {obj.id: obj.to_dict() for obj in cls.__films_list}
 
-    # Перепись print
     def __str__(self):
+        """Перепись print"""
         return (
             f"[id={self.id}] {self.name} — {self.producer}, {self.year} г., "
             f"жанр: {self.janre}\n"
